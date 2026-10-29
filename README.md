@@ -9,7 +9,7 @@ Author of the code: Alexander Fierenz (a.fierenz@uke.de) This project includes t
 
 The script "Estimand_IEstrategies_indscenarios_diffpräv.R" and "Estimand_IEstrategies_indscenarios_diffsesp.R" calculate one single interfering event with different strategies independent of condition or state. In "Estimand_IEstrategies_indscenarios_diffpräv.R" the estimands are calculated for different strategies, accuracy measures and prevalence. In "Estimand_IEstrategies_indscenarios_diffsesp.R" the relevent difference between the strategies (more than 10% from benchmark accuracy) is explored for sensitivity and specificity for differen benchmark accuracy.
 
-The script "Estimand_IEstrategies_depscenarios.R" calculated the accuracy for different estimands handeld with different strategies, when the occurrance of the interfering event is dependen on either the condition or index test. All combinations between positive or negative condition and index tests were used to explore the difference analytically.
+The script "Estimand_IEstrategies_depscenarios.R" give the code for calculating the accuracy for different estimands handeld with different strategies, when the occurrance of the interfering event is dependen on either the condition or index test. All combinations between positive or negative condition and index tests were used to explore the difference analytically.
 
 All programs produce plots and tables for illustrative purposes. All used tables and figures from the paper can be generated with this code.
 
