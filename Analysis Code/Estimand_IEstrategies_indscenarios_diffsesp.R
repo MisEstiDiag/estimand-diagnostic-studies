@@ -2,7 +2,7 @@
 #
 # Analysis of different strategies for interfering events within the estimand framework   
 # Author: Alexander Fierenz                           
-# Date: November 2026                                                             
+# Date: December 2026                                                             
 # Purpose of program: Analysis when the difference in strategies becomes relevant 
 # Output: Figure3_SeSp_delta10.pdf, SuppTable2_ierelev.docx
 #
@@ -18,6 +18,7 @@ library(tidyverse)
 library(ggpubr)
 library(flextable)
 library(officer)
+library(openxlsx)
 
 #set directory for output
 setwd("~/Estimand/Simulations/Plots")
@@ -145,10 +146,22 @@ for(i in 1:length(se)) {
     lisper[1,j] <- results_sesp %>% filter(accuracy == "se") %>% filter(!!sym(st_list[j]) < limse[[1]][i] | !!sym(st_list[j]) > limse[[2]][i]) %>% summarise(min = min(E)) %>% as.numeric()
     lisper[2,j] <- results_sesp %>% filter(accuracy == "sp") %>% filter(!!sym(st_list[j]) < limsp[[1]][i] | !!sym(st_list[j]) > limsp[[2]][i]) %>% summarise(min = min(E)) %>% as.numeric()
   }
-  tmp_ieper <- data.frame("se"=lisper[1,],"sp"=lisper[2,],"value"=se[i],"strategy"=st_list)
+  tmp_ieper <- data.frame("se"=lisper[1,],"sp"=lisper[2,],"benchmark"=se[i],"strategy"=st_list)
   ieper <- rbind(ieper, tmp_ieper)
 }
 
+#replace Inf with na
+inf_to_na <- function(df){
+  df[] <- lapply(df, function(cl){
+    cl[is.infinite(cl)] <- "No relevent difference"
+  return(cl)
+  })
+  return(df)
+}
+ieper2 <- inf_to_na(ieper)
+
+#save data table
+write.xlsx(ieper2, "../Data/indscenarios_diffsesp.xlsx")
 
 ###############################################
 #create numeric tables for specific data points
@@ -157,8 +170,8 @@ for(i in 1:length(se)) {
 ieper <- ieper %>% mutate(strategy=factor(strategy, levels=c("dp","dp2","hy1","hy2","hy3","hy4","wum","iea","ieb","sb"), labels=c("Ia","Ib","IIa","IIb","IIc","IId","III","IV+","IV-","V"))) %>% arrange(strategy)
 
 ieper <- ieper %>% arrange(strategy)
-table_res <- ieper %>% filter((as.numeric(as.character(value))*100)%%5==0) %>% flextable() %>%     #filter benchmark in 0.05 steps
-  theme_zebra() 
+table_res <- ieper %>% filter((as.numeric(as.character(benchmark))*100)%%5==0) %>% flextable() %>%     #filter benchmark in 0.05 steps
+  theme_zebra() %>% autofit()
 doc <- read_docx()
 doc <- body_add_flextable(doc,table_res)
 print(doc, target = "SuppTable2_ierelev.docx")

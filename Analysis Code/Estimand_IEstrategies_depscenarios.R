@@ -2,7 +2,7 @@
 #
 # Analysis of different strategies for interfering events within the estimand framework   
 # Author: Alexander Fierenz                           
-# Date: November 2026                                                             
+# Date: December 2026                                                             
 # Purpose of program: Analysis of dependent scenarios (IE frequency dependent on condition or index test)
 # Output:  Disease_status_dep_Sensitivity.pdf, Disease_status_dep_Specificity.pdf, Disease_status_dep_Score.pdf, 
 #          Disease_status_dep_PPV.pdf, Disease_status_dep_NPV.pdf, Index_test_dep_Sensitivity.pdf
@@ -20,6 +20,7 @@
 library(tidyverse)
 library(ggpubr)
 library(rayshader)
+library(openxlsx)
 
 #set directory for output
 setwd("~/Estimand/Simulations/Plots")
@@ -142,6 +143,8 @@ E_dep$ofc_wum <- p*E_dep$se_wum + (1-p)*E_dep$sp_wum
 E_dep$ppv_wum <- (E_dep$se_wum*p)/(E_dep$se_wum*p+(1-E_dep$sp_wum)*(1-p))
 E_dep$npv_wum <- (E_dep$sp_wum*(1-p))/(E_dep$sp_wum*(1-p)+(1-E_dep$se_wum)*p)
 
+#save data table
+write.xlsx(E_dep, "../Data/depscenarios_conditiondep.xlsx")
 
 ################################################
 #generating 3D-plot for condition dependent IEs
@@ -318,6 +321,8 @@ E_testdep$ofc_wum <- p*E_testdep$se_wum + (1-p)*E_testdep$sp_wum
 E_testdep$ppv_wum <- (E_testdep$se_wum*p)/(E_testdep$se_wum*p+(1-E_testdep$sp_wum)*(1-p))
 E_testdep$npv_wum <- (E_testdep$sp_wum*(1-p))/(E_testdep$sp_wum*(1-p)+(1-E_testdep$se_wum)*p)
 
+#save data table
+write.xlsx(E_testdep, "../Data/depscenarios_testdep.xlsx")
 
 ###########################################
 #generating 3D-plot for test dependent IEs

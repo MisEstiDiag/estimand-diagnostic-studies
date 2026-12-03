@@ -2,7 +2,7 @@
 #
 # Analysis of different strategies for interfering events within the estimand framework   
 # Author: Alexander Fierenz                           
-# Date: November 2026                                                             
+# Date: December 2026                                                             
 # Purpose of program: Analysis of different strategies with changing prevalence 
 # Output: Figure1_SeSpOFC.pdf, Figure2_PPVNPV.pdf, SuppTable1_ie02.docx
 #
@@ -18,6 +18,7 @@ library(ggpubr)
 library(flextable)
 library(grid)
 library(officer)
+library(openxlsx)
 
 #set directory for output
 setwd("~/Estimand/Simulations/Plots")
@@ -186,6 +187,14 @@ for(i in 1:length(p)) {
   outdata[[i]] <- results_sesp2 
 }
 
+#save data table
+workb <- createWorkbook()
+for(i in 1:length(table_acc)){
+  sh_name <- paste0("Prevalence=",p[i])
+  addWorksheet(workb, sh_name)
+  writeData(workb, sheet = sh_name, x = table_acc[[i]])
+}
+saveWorkbook(workb, "../Data/indscenarios_diffprev.xlsx", overwrite = TRUE)
 
 
 #####################################################################################
